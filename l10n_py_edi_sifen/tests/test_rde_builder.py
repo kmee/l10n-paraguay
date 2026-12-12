@@ -211,6 +211,17 @@ class TestRDeBuilder(TransactionCase):
             (Decimal(550000000) / Decimal(10500)).quantize(Decimal("0.01")),
         )
 
+    def test_build_associated_document_cdc(self):
+        """El CDC del documento asociado se serializa en gCamDEAsoc."""
+        from xsdata.formats.dataclass.serializers import XmlSerializer
+
+        assoc_cdc = _CDC[:-1] + "9"
+        invoice = self._get_sample_invoice_data()
+        invoice["documentosAsociados"] = [{"tipoAsociacion": 1, "cdc": assoc_cdc}]
+        rde = self._build(invoice=invoice)
+        self.assertEqual(rde.DE.gCamDEAsoc[0].dCdCDERef, assoc_cdc)
+        self.assertIn(f"dCdCDERef>{assoc_cdc}<", XmlSerializer().render(rde))
+
     def test_build_serializes_to_xml(self):
         """El rDE serializa a XML bien formado con los datos esperados."""
         from lxml import etree

@@ -552,7 +552,7 @@ class RDeBuilder:
                 ),
             )
             if doc.get("cdc"):
-                cam_asoc.d_cdcderef = doc["cdc"]
+                cam_asoc.dCdCDERef = doc["cdc"]
             if doc.get("timbrado"):
                 cam_asoc.dNumTim = doc["timbrado"]
             result.append(cam_asoc)
